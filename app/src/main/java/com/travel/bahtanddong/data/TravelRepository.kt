@@ -142,13 +142,14 @@ class TravelRepository(context: Context) {
         sb.appendLine("Date,Country,Category,Payment,LocalAmount,Currency,EurAmount,Note")
         val fmt = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US)
         expenses.forEach { e ->
-            val cleanNote = e.note.replace(""", """")
+            val cleanNote = e.note.replace("\"", "\"\"")
             sb.appendLine(
                 "${fmt.format(Date(e.timestampMillis))},${e.country.label},${e.category.label}," +
                     "${e.paymentMethod.label},${String.format(Locale.US, "%.2f", e.localAmount)}," +
-                    "${e.country.code},${String.format(Locale.US, "%.2f", e.eurAmount)},"$cleanNote""
+                    "${e.country.code},${String.format(Locale.US, "%.2f", e.eurAmount)},\"$cleanNote\""
             )
         }
         return sb.toString()
     }
 }
+
